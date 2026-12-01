@@ -1,0 +1,5 @@
+# Everything needed to run the unit tests:  python -m pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest>=8.3.0,<10.0.0
+PyYAML>=6.0,<7.0   # used by tests/test_action_config.py to validate action.yml and the demo workflow

@@ -1,0 +1,18 @@
+# RepoGuard reviewer - runtime dependencies (Python 3.11+).
+# The GitHub Action installs exactly this file; nothing else is needed to run a review.
+# Tests need more packages: see requirements-dev.txt.
+
+# Agent workflow
+langgraph>=1.0.0,<2.0.0
+langchain-core>=1.0.0,<2.0.0
+
+# Gemini (Google AI Studio free tier)
+langchain-google-genai>=4.0.0,<5.0.0
+
+# MCP: langchain-mcp-adapters does not support the MCP Python SDK 2.x yet,
+# and FastMCP lives at mcp.server.fastmcp in SDK 1.x.
+langchain-mcp-adapters>=0.2.1,<0.4.0
+mcp>=1.24.0,<2.0.0
+
+# GitHub REST API calls
+httpx>=0.28.0,<1.0.0
