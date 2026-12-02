@@ -77,7 +77,7 @@ def make_http_client() -> httpx.Client:
     return httpx.Client(timeout=HTTP_TIMEOUT)
 
 
-def validate_repo_and_pr(repository: str, pr_number: str) -> str | None:
+def validate_repo(repository: str, pr_number: str) -> str | None:
     """Return an error message if GITHUB_REPOSITORY / PR_NUMBER look invalid."""
     if not repository or not REPO_NAME_PATTERN.match(repository):
         return "GITHUB_REPOSITORY must look like 'owner/repository'."

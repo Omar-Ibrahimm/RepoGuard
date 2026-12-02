@@ -1,0 +1,43 @@
+name: Automated PR Review
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+# Least privilege: read the code, write the review. Nothing else.
+permissions:
+  contents: read
+  pull-requests: write
+
+# A new push cancels the review of the previous commit, so you get one review per push at most.
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip draft PRs (ready_for_review starts the review later) and PRs from forks:
+    # GitHub gives fork PRs a read-only token and no secrets, so the review could not be posted.
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The reviewer reads and searches the code of THIS repository, so check it out first.
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # >>> Replace OWNER/PR-REVIEWER-REPOSITORY with the public repository that holds the reviewer,
+      # >>> for example  jane-doe/pr-reviewer@v1   (see demo-repo/README.md, step 5).
+      - name: Run public PR reviewer
+        uses: Omar-Ibrahimm/RepoGuard@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
